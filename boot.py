@@ -35,6 +35,8 @@ class BootUSB:
             self.DDR_LOAD = 0xfffc0000
             self.BL2_PARAMS = 0xfffcc000
             self.UBOOT_LOAD = 0x200c000
+            if board == "rokid-mini-rp105":
+                self.UBOOT_INITRDADDR = 0x0b000000
         else:
             sys.stderr.write('Unsupported board %s, please fill boot parameters\n' % board)
             sys.exit(1)
